@@ -26,6 +26,13 @@ const Contact = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
+      
+      if (!dbRes.ok) {
+        const errorText = await dbRes.text();
+        console.error('API Error:', dbRes.status, errorText);
+        throw new Error(`Server error: ${dbRes.status}`);
+      }
+      
       const dbData = await dbRes.json();
       if (!dbData.success) throw new Error(dbData.message);
 
