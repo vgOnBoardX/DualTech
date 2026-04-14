@@ -1,0 +1,133 @@
+/* ── Outer wrapper ── */
+.booking-slider-section {
+  position: relative;
+  background-color: var(--color-bg-main);
+}
+
+/* ── Tab pills ── */
+.slider-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 3rem 1rem 0;
+  flex-wrap: wrap;
+}
+
+.slider-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.5rem;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--color-text-muted);
+  font-family: var(--font-main);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.3px;
+}
+
+.slider-tab:hover {
+  border-color: rgba(57, 255, 20, 0.25);
+  color: var(--color-text-main);
+}
+
+.slider-tab.active {
+  background: rgba(57, 255, 20, 0.1);
+  border-color: rgba(57, 255, 20, 0.4);
+  color: var(--color-neon-green);
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.12);
+}
+
+/* ── Track wrapper (holds arrows + slides) ── */
+.slider-track-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* Slide container (overflow hidden) */
+.slider-track {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Each slide fills full width */
+.slider-slide {
+  width: 100%;
+}
+
+/* Remove the individual section's top/bottom padding overlap */
+.slider-slide > section {
+  border-top: none !important;
+}
+
+/* ── Arrow buttons ── */
+.slider-arrow {
+  position: sticky;
+  top: 50vh;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(57, 255, 20, 0.25);
+  background: rgba(57, 255, 20, 0.07);
+  color: var(--color-neon-green);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  margin: 0 0.5rem;
+  align-self: flex-start;
+  margin-top: 6rem;
+}
+
+.slider-arrow:hover {
+  background: rgba(57, 255, 20, 0.18);
+  box-shadow: 0 0 16px rgba(57, 255, 20, 0.2);
+}
+
+.slider-arrow.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Dot indicators ── */
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.5rem 0 2rem;
+}
+
+.slider-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  padding: 0;
+}
+
+.slider-dot.active {
+  background: var(--color-neon-green);
+  box-shadow: 0 0 8px var(--color-neon-green);
+  width: 24px;
+  border-radius: 100px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .slider-arrow {
+    display: none;
+  }
+}

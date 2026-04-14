@@ -1,0 +1,315 @@
+.payment-section {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-bg-main);
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.payment-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+}
+
+.payment-bg-orb-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(57, 255, 20, 0.07) 0%, transparent 70%);
+  top: -100px;
+  left: -150px;
+}
+
+.payment-bg-orb-2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(57, 255, 20, 0.05) 0%, transparent 70%);
+  bottom: -100px;
+  right: -100px;
+}
+
+/* === Grid Layout === */
+.payment-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 2rem;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+/* === QR Panel === */
+.qr-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+  padding: 2.5rem 2rem;
+}
+
+.qr-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--color-neon-green);
+  background: rgba(57, 255, 20, 0.07);
+  border: 1px solid rgba(57, 255, 20, 0.15);
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+}
+
+.qr-frame {
+  position: relative;
+  display: inline-block;
+}
+
+.qr-glow {
+  position: absolute;
+  inset: -12px;
+  border-radius: 20px;
+  background: radial-gradient(circle, rgba(57, 255, 20, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.qr-image {
+  display: block;
+  width: 220px;
+  height: 220px;
+  border-radius: 16px;
+  border: 2px solid rgba(57, 255, 20, 0.2);
+  background: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+.qr-hint {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.5px;
+}
+
+.payee-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: rgba(57, 255, 20, 0.05);
+  border: 1px solid rgba(57, 255, 20, 0.12);
+  border-radius: 12px;
+  padding: 0.75rem 1.25rem;
+  width: 100%;
+}
+
+.payee-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-neon-green);
+  color: var(--color-bg-main);
+  font-weight: 900;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: -0.5px;
+}
+
+.payee-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-text-main);
+}
+
+.payee-sub {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-top: 1px;
+}
+
+/* === Info Panel === */
+.payment-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* === UPI Card === */
+.upi-card,
+.apps-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.upi-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.upi-id-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  background: rgba(6, 6, 8, 0.6);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  transition: border-color var(--transition-smooth);
+}
+
+.upi-id-row:hover {
+  border-color: rgba(57, 255, 20, 0.2);
+}
+
+.upi-id-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.upi-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.upi-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: monospace;
+  letter-spacing: 0.5px;
+}
+
+.upi-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Copy Button */
+.copy-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(57, 255, 20, 0.08);
+  border: 1px solid rgba(57, 255, 20, 0.2);
+  color: var(--color-neon-green);
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: var(--font-main);
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.copy-btn:hover {
+  background: rgba(57, 255, 20, 0.18);
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.15);
+}
+
+.copy-btn.copied {
+  background: rgba(57, 255, 20, 0.2);
+  border-color: var(--color-neon-green);
+  color: var(--color-neon-green);
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.2);
+}
+
+/* === Apps Row === */
+.apps-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.app-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 100px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  transition: all var(--transition-fast);
+}
+
+.app-chip:hover {
+  border-color: rgba(57, 255, 20, 0.2);
+  color: var(--color-text-main);
+  background: rgba(57, 255, 20, 0.05);
+}
+
+.app-emoji {
+  font-size: 1rem;
+}
+
+/* === Note === */
+.payment-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: rgba(57, 255, 20, 0.04);
+  border: 1px solid rgba(57, 255, 20, 0.1);
+  border-left: 3px solid var(--color-neon-green);
+  border-radius: 10px;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.payment-note svg {
+  color: var(--color-neon-green);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.note-link {
+  color: var(--color-neon-green);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.note-link:hover {
+  text-decoration: underline;
+}
+
+/* === Responsive === */
+@media (max-width: 900px) {
+  .payment-grid {
+    grid-template-columns: 1fr;
+  }
+  .qr-panel {
+    max-width: 380px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .upi-value {
+    font-size: 0.82rem;
+  }
+}
