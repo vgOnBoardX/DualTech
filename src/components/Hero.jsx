@@ -85,7 +85,7 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.45 }}
           >
-            We are AlphaX. A two-man powerhouse delivering high-end web design and robust full-stack development for modern startups and businesses.
+            We are AlphaX. A trio of developers delivering high-end web design and robust full-stack development for modern startups and businesses.
           </motion.p>
           
           <motion.div 
@@ -111,7 +111,7 @@ const Hero = () => {
           >
             {[
               { value: '100%', label: 'Client Satisfaction' },
-              { value: '2', label: 'Expert Developers' },
+              { value: '3', label: 'Expert Developers' },
             ].map(({ value, label }, i) => (
               <div className="stat-item" key={i}>
                 <span className="stat-value text-neon">{value}</span>

@@ -30,9 +30,9 @@ const AlphaXContact = () => {
 
 
   const infoItems = [
-    { icon: <Mail size={20} />, label: 'Email Us', value: 'dualtech066@gmail.com' },
+    { icon: <Mail size={20} />, label: 'Email Us', value: 'alphaofficial066@gmail.com' },
     { icon: <MapPin size={20} />, label: 'Headquarters', value: 'Global Remote Setup' },
-    { icon: <Phone size={20} />, label: 'Call Us', value: '+91 90641 10604  /  +91 89006 43591' },
+    { icon: <Phone size={20} />, label: 'Call Us', value: '+91 90641 10604  /  +91 89006 43591  /  +91 74076 71661' },
   ];
 
   const formContainerVariants = {
