@@ -39,7 +39,7 @@ const Header = () => {
       <div className="container header-container">
         <a href="#home" className="logo" onClick={closeMenu}>
           <Code2 size={28} className="logo-icon" />
-          <span>Dual<span className="text-neon">Tech</span></span>
+          <span>Alpha<span className="text-neon">X</span></span>
         </a>
 
         <nav className={`nav ${isMobileMenuOpen ? 'nav-open' : ''}`}>

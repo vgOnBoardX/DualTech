@@ -85,7 +85,7 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.45 }}
           >
-            We are DualTech. A two-man powerhouse delivering high-end web design and robust full-stack development for modern startups and businesses.
+            We are AlphaX. A two-man powerhouse delivering high-end web design and robust full-stack development for modern startups and businesses.
           </motion.p>
           
           <motion.div 

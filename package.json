@@ -1,10 +1,11 @@
 {
-  "name": "dualtech",
+  "name": "alphax",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "concurrently \"vite\" \"npm run server\" --names \"WEB,API\" --prefix-colors \"cyan,green\"",
+    "dev:web": "vite",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -20,6 +21,7 @@
     "lucide-react": "^1.8.0",
     "mongodb": "^7.1.1",
     "mongoose": "^9.4.1",
+    "nodemailer": "^9.0.1",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
   },

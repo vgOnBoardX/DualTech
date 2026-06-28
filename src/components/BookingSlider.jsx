@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, CalendarCheck, CreditCard } from 'lucide-react';
-import Contact from './Contact';
+import AlphaXContact from './AlphaXContact';
 import Payment from './Payment';
 import './BookingSlider.css';
 
@@ -66,7 +66,7 @@ const BookingSlider = () => {
               exit="exit"
               transition={{ duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
             >
-              {index === 0 ? <Contact /> : <Payment />}
+              {index === 0 ? <AlphaXContact /> : <Payment />}
             </motion.div>
           </AnimatePresence>
         </div>

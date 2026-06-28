@@ -43,7 +43,7 @@ function App() {
         <div className="container">
           <div className="footer-inner">
             <div className="footer-brand">
-              <span className="footer-logo">Dual<span className="text-neon">Tech</span></span>
+              <span className="footer-logo">Alpha<span className="text-neon">X</span></span>
               <p>Crafting digital excellence, one pixel at a time.</p>
             </div>
             <div className="footer-links">
@@ -55,7 +55,7 @@ function App() {
             </div>
           </div>
           <div className="footer-bottom">
-            <p>&copy; {new Date().getFullYear()} DualTech. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} AlphaX. All rights reserved.</p>
             <div className="footer-line"></div>
           </div>
         </div>

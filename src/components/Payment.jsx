@@ -88,7 +88,7 @@ const Payment = () => {
               <div className="payee-avatar">VG</div>
               <div>
                 <p className="payee-name">{PAYEE_NAME}</p>
-                <p className="payee-sub">DualTech</p>
+                <p className="payee-sub">AlphaX</p>
               </div>
             </div>
           </motion.div>

@@ -7,8 +7,8 @@ import './AboutUs.css';
 const cards = [
   {
     icon: <Users size={28} />,
-    title: 'The Duo',
-    desc: 'Founded by two friends with a shared passion for bleeding-edge technology. We combine distinct skill sets to deliver comprehensive web solutions that outshine the competition.',
+    title: 'The Trio',
+    desc: 'Founded by three friends united by a relentless passion for bleeding-edge technology. We merge three distinct skill sets to deliver comprehensive, battle-tested web solutions that outshine the competition.',
     color: '#39ff14',
   },
   {
@@ -50,8 +50,8 @@ const AboutUs = () => {
           transition={{ duration: 0.6 }}
         >
           <p className="section-eyebrow">Who We Are</p>
-          <h2 className="section-title">About <span className="text-neon">DualTech</span></h2>
-          <p className="section-subtitle">Two developers. One vision. Infinite possibilities.</p>
+          <h2 className="section-title">About <span className="text-neon">AlphaX</span></h2>
+          <p className="section-subtitle">Three developers. One vision. Infinite possibilities.</p>
         </motion.div>
 
         <div className="about-grid">

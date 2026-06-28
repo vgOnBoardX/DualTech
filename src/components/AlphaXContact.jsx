@@ -3,60 +3,31 @@ import { motion } from 'framer-motion';
 import { Mail, MapPin, Phone, Send, Sparkles } from 'lucide-react';
 import './Contact.css';
 
-const Contact = () => {
+const AlphaXContact = () => {
   const [result, setResult] = useState('');
   const [focused, setFocused] = useState('');
 
   const onSubmit = async (event) => {
     event.preventDefault();
-    setResult('Sending...');
-
+    setResult('Sending....');
     const formData = new FormData(event.target);
-    const payload = {
-      name: formData.get('name'),
-      email: formData.get('email'),
-      service: formData.get('service'),
-      message: formData.get('message'),
-    };
+    formData.append('access_key', '618839ca-4953-4395-847f-7bcfcd725c34');
 
-    try {
-      // 1️⃣ Save to MongoDB via our Express API
-      const dbRes = await fetch('/api/bookings', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      
-      if (!dbRes.ok) {
-        const errorText = await dbRes.text();
-        console.error('API Error:', dbRes.status, errorText);
-        throw new Error(`Server error: ${dbRes.status}`);
-      }
-      
-      const dbData = await dbRes.json();
-      if (!dbData.success) throw new Error(dbData.message);
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      body: formData,
+    });
 
-      // 2️⃣ Send email notification via Web3Forms
-      formData.append('access_key', '1e24487c-b6af-46e2-86f2-f8782c4c6e83');
-      const emailRes = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: formData,
-      });
-      const emailData = await emailRes.json();
-
-      if (emailData.success) {
-        setResult('✓ Message sent & booking saved!');
-        event.target.reset();
-      } else {
-        // DB save succeeded, email failed — still a partial success
-        setResult('✓ Booking saved! (Email notification may be delayed)');
-        event.target.reset();
-      }
-    } catch (err) {
-      console.error(err);
-      setResult('❌ Something went wrong. Please try again.');
+    const data = await response.json();
+    if (data.success) {
+      setResult('✅ Form Submitted Successfully');
+      event.target.reset();
+    } else {
+      setResult('❌ Error: ' + data.message);
     }
   };
+
+
 
   const infoItems = [
     { icon: <Mail size={20} />, label: 'Email Us', value: 'dualtech066@gmail.com' },
@@ -192,7 +163,10 @@ const Contact = () => {
               </motion.div>
 
               <motion.div variants={formItemVariants}>
-                <button type="submit" className="btn-primary submit-btn">
+                <button
+                  type="submit"
+                  className="btn-primary submit-btn"
+                >
                   Send Request <Send size={17} />
                 </button>
               </motion.div>
@@ -214,4 +188,4 @@ const Contact = () => {
   );
 };
 
-export default Contact;
+export default AlphaXContact;
